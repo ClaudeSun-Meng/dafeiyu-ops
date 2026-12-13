@@ -2,3 +2,6 @@
 *.log
 .DS_Store
 Thumbs.db
+CON
+PRN
+NUL
