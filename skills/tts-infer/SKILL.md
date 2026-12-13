@@ -1,6 +1,6 @@
 ---
 name: tts-infer
-description: "GPT-SoVITS 推理与语音后处理：把训练好的模型变成能听的语音，并做低音/哑嗓处理。用在这些情况：要合成试听、要把训练 ckpt 变成能推理的格式、要调参考音频/升调/语速、要给 qq_say 配低音链路、要测 F0 和高频占比。"
+description: 合成试听、ckpt 转推理格式、调参考音频/升调/语速、哑嗓后处理时用。含 9881 起服务、F0/高频测量口径。
 ---
 
 # GPT-SoVITS 推理与后处理
@@ -15,6 +15,10 @@ nohup "D:/GPT_SOVITS/venv/Scripts/python.exe" api_v2.py -a 127.0.0.1 -p 9881 \
 # 预热约 40s；GET /tts 返回 500 是正常的（缺参数），能返回 500 说明服务在
 sleep 45; curl -sL -m 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:9881/tts
 ```
+
+- 起：`D:\GPT-SoVITS\start-voice.bat`（占 GPU ~5G / 内存 ~3G）
+- 停：`D:\GPT-SoVITS\stop-voice.bat`
+- 未起时 `qq_say` 会**立即** ECONNREFUSED → 兜底 edge-tts（晓伊），不会卡超时
 
 **端口被占**（TIME_WAIT / 僵尸）：换端口（9882/9883…），别硬杀。
 
@@ -94,14 +98,7 @@ y, sr = sf.read(path); frame, hop = int(sr*0.04), int(sr*0.01)
 | curl 读不到 JSON | `error encountered when reading a file` | 用 Python urllib 发 |
 | 服务未起 | `ECONNREFUSED` | 走 `start-voice.bat` 起 9881 |
 
-## 七、按需启动（省 GPU/内存）
+## 排障入口
 
-- 起：`D:\GPT-SoVITS\start-voice.bat`（占 GPU ~5G / 内存 ~3G）
-- 停：`D:\GPT-SoVITS\stop-voice.bat`
-- 未起时 `qq_say` 会**立即** ECONNREFUSED → 兜底 edge-tts（晓伊），不会卡超时
-
-## 八、排障入口
-
-- 错题本 grep：`参考音频`、`KeyError: 'config'`、`s1v3`、`voice.enabled`
-- 运维档案 §十三 grep：`tts`、`音色`、`232Hz`
-- 训练状态：`D:\AI\训练状态.md`
+- 错题本 `C:/Users/USER/Desktop/抢救-20261110/防遗忘档案/大肥鱼错题本.md`：grep `参考音频|KeyError|s1v3`
+- 运维档案 `C:/Users/USER/Desktop/服务器运维状态与约定-完整版.md` §十三

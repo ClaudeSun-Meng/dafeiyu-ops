@@ -1,6 +1,6 @@
 ---
 name: gpt-sovits-train
-description: "GPT-SoVITS（v2/v2Pro）微调训练全流程：数据预处理、写训练配置、开训、评估挑 ckpt、常见崩溃修复。用在这些情况：要训新音色、要续训、训练崩了要查原因、要造低音语料、要换底模版本。"
+description: 训新音色、续训、训练崩了、造低音语料时用。含预处理环境变量表、epoch 经验值、10 个崩溃修复。
 ---
 
 # GPT-SoVITS 训练
@@ -112,9 +112,7 @@ rm -rf <exp_dir>/logs_s2_v2/_archived_*
 
 **参考实现**：`D:\MCBackup\scripts\_probe\s3-distill.py`
 
-## 八、排障入口
+## 排障入口
 
-- 错题本 grep：`R3`、`lightning`、`s2_train`、`checkpoint 目录`
-- 运维档案 §十三 grep：`训练`、`epoch`、`过拟合`
-- 训练状态：`D:\AI\训练状态.md`
-- 训练日志：`D:\AI\训练日志\*.log`
+- 错题本 `C:/Users/USER/Desktop/抢救-20261110/防遗忘档案/大肥鱼错题本.md`：grep `lightning|s2_train|checkpoint`
+- 运维档案 `C:/Users/USER/Desktop/服务器运维状态与约定-完整版.md` §十三

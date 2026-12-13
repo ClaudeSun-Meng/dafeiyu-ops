@@ -1,6 +1,6 @@
 ---
 name: windows-ssh-ops
-description: "Windows 本机与 SSH 远程操作的通用排障：连接判断、文件截断/替换、PowerShell 与 MSYS 路径差异、权限与提权、进程辨识。用在这些情况：SSH 连不上或怀疑连不上、要改大文件的一部分、命令在 bash 里跑不通、要杀进程但 Access denied、要判断某个进程到底是什么。"
+description: SSH 连不上、改大文件、命令在 bash 跑不通、杀进程 Access denied 时用。含 PowerShell/MSYS 路径差异与进程父子链辨识。
 ---
 
 # Windows / SSH 通用操作
@@ -57,14 +57,7 @@ description: "Windows 本机与 SSH 远程操作的通用排障：连接判断�
 - **弹窗需要用户点"是"**；用户不在时别反复弹
 - **Session 0 的系统进程**（服务/计划任务启的）用 UAC 也未必杀得动，可能要重启
 
-## 六、排障入口
+## 排障入口
 
-- 错题本 grep：`SSH`、`截断`、`find()`、`scp`、`Access denied`
-- 通用规则：`C:\Users\Hello\.dsh\AGENTS.md`（操作铁律段）
-
-## 七、不要做的事
-
-- 不在没备份的情况下改大文件
-- 不用 `find()` 定位"最后一个匹配"
-- 不把 `Access denied` 当成"进程不存在"
-- 不批量杀同名进程
+- 错题本 `C:/Users/USER/Desktop/抢救-20261110/防遗忘档案/大肥鱼错题本.md`：grep `SSH|截断|scp|Access denied`
+- 运维档案 `C:/Users/USER/Desktop/服务器运维状态与约定-完整版.md` §十三

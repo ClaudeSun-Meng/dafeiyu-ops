@@ -1,6 +1,6 @@
 ---
 name: qq-bridge-ops
-description: "QQ 机器人链路（SnowLuma + qq-bridge）的启动、重启、排障。用在这几类情况：QQ 不回消息、桥接改动不生效、重启后链路起不来、要改 MCP 工具或语音配置、要确认链路各段是否存活。"
+description: QQ 不回消息、桥接改动不生效、重启后链路起不来时用。含链路体检、冷启动顺序、改 MCP/语音配置。
 ---
 
 # QQ 桥接链路运维
@@ -71,16 +71,7 @@ tail -6 "D:/QQ_BRIDGE/app/qq-bridge-0.2.2-rc1/state/bridge.log"
 3. **手动杀 MCP 子进程**（不杀不生效）
 4. 测一次对应工具
 
-## 五、排障入口
+## 排障入口
 
-- 错题本：`C:\Users\Hello\Desktop\抢救-20261110\防遗忘档案\大肥鱼错题本.md`
-  按关键词 grep：`SnowLuma`、`桥接`、`mcp`、`voice.enabled`
-- 运维档案 §十三：`C:\Users\Hello\Desktop\服务器运维状态与约定-完整版.md`
-- 桥接日志：`state/bridge.log`（当前）、`state/*.log`（历史）
-- SnowLuma 日志：`D:\SnowLuma\logs\snowluma-YYYY-MM-DD.log`
-
-## 六、不要做的事
-
-- 不要 `taskkill` 名字里带 node 的全部进程（会连带杀掉 DSH 的 MCP）
-- 不要在 SnowLuma 没就绪时反复重启桥接（会堆积僵尸）
-- 不要用 `state/bridge.lock` 里的 PID 直接判断存活（可能是旧 PID）
+- 错题本 `C:/Users/USER/Desktop/抢救-20261110/防遗忘档案/大肥鱼错题本.md`：grep `SnowLuma|桥接|mcp`
+- 运维档案 `C:/Users/USER/Desktop/服务器运维状态与约定-完整版.md` §十三

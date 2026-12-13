@@ -1,6 +1,6 @@
 ---
 name: mc-server-ops
-description: "Minecraft 服务器（SERVER_HOST）运维：数据包、白名单/封禁、备份回滚、指南书、状态采集。用在这些情况：要改/装/删数据包、要发书、要加白名单、要回滚备份、服务器起不来、采集脚本假成功、或者要确认服务器当前状态。"
+description: 改数据包、加白名单、回滚备份、发指南书、服务器起不来时用。含 SSH/RCON 连接方式与 pack_format 结构。
 ---
 
 # MC 服务器运维
@@ -86,16 +86,7 @@ datapacks/<name>/
 - **累加式命令别当绝对值**：`scoreboard players add` 是累加的，改数值要用 `set`
 - **截断文件前先备份**，`find()` 只返回第一个匹配，别拿它定位"末尾"
 
-## 八、排障入口
+## 排障入口
 
-- 错题本 grep：`指南书`、`数据包`、`白名单`、`备份`、`scp`、`VBS`
-- 运维档案 §十三 grep：`数据包`、`回滚`、`指南书`
-- 采集日志：`D:\MC服务器备份\日志\采集日志.txt`
-- 服务器日志：`/home/yw/server/logs/latest.log`
-
-## 九、不要做的事
-
-- 不在生产服上 `datapack disable/enable` 做实验
-- 不在没确认上传成功前删服务器文件
-- 不用 root 试 SSH（会误判成"全挂"）
-- 不跳过"改完写运维档案"这一步
+- 错题本 `C:/Users/USER/Desktop/抢救-20261110/防遗忘档案/大肥鱼错题本.md`：grep `指南书|数据包|白名单|VBS`
+- 运维档案 `C:/Users/USER/Desktop/服务器运维状态与约定-完整版.md` §十三
